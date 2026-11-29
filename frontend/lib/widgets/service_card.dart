@@ -14,12 +14,14 @@ class ServiceCard extends StatelessWidget {
     this.onTap,
     this.selected = false,
     this.showDescription = true,
+    this.showTrailingSelection = true,
   });
 
   final Service service;
   final VoidCallback? onTap;
   final bool selected;
   final bool showDescription;
+  final bool showTrailingSelection;
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +120,7 @@ class ServiceCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (onTap != null) ...[
+              if (onTap != null && showTrailingSelection) ...[
                 const SizedBox(width: 8),
                 Padding(
                   padding: const EdgeInsets.only(top: 26),

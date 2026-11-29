@@ -80,6 +80,7 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
                 final service = provider.items[index - 1];
                 return ServiceCard(
                   service: service,
+                  showTrailingSelection: false,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => ServiceDetailScreen(service: service),

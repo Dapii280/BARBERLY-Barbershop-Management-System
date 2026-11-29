@@ -96,37 +96,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               ),
               const SizedBox(height: 22),
               _promoCard(context),
-              const SizedBox(height: 26),
-              SectionHeader(title: context.tr('quick_access')),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: _quickCard(
-                      icon: Icons.content_cut,
-                      title: context.tr('services_title'),
-                      subtitle:
-                          '${services.items.length} ${context.tr('services_count')}',
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const ServiceListScreen()),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _quickCard(
-                      icon: Icons.people_outline,
-                      title: context.tr('barbers_title'),
-                      subtitle:
-                          '${barbers.items.length} ${context.tr('barbers_count')}',
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const BarberListScreen()),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 24),
               SectionHeader(
                 title: context.tr('popular_services'),
                 actionLabel: context.tr('view_all'),
@@ -151,6 +121,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: ServiceCard(
                           service: service,
+                          showTrailingSelection: false,
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
                               builder: (_) =>
@@ -256,58 +227,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               ),
               icon: const Icon(Icons.add, size: 18),
               label: Text(context.tr('promo_button')),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _quickCard({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-  }) {
-    return AppCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(14),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Icon(icon, size: 18, color: AppColors.textPrimary),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: AppColors.textMuted,
-                  ),
-                ),
-              ],
             ),
           ),
         ],
