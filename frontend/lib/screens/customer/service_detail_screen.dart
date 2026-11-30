@@ -7,7 +7,6 @@ import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../models/service.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/app_card.dart';
 import 'booking_form_screen.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
